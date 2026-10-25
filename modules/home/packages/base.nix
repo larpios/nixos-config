@@ -26,8 +26,6 @@
         tokei # Code stats
         aria2
 
-        himalaya # Email client
-
         # === Shell ===
         starship # Custom Prompt Engine
         nushell
