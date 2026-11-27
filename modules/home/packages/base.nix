@@ -89,6 +89,7 @@
         # === Nix ===
         nh # Nix helper
         cachix # Nix package cache
+        tack # Input pinning tool
 
         # === Multiplexers ===
         # zellij # Modern Terminal Multiplexer in Rust
