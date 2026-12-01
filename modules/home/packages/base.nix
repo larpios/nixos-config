@@ -40,6 +40,7 @@
         gh # GitHub CLI
         delta # Git diff viewer
         difftastic # Git diff viewer
+        forgejo-cli # Codeberg
 
         # === Editors ===
         neovim
