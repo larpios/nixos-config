@@ -38,6 +38,7 @@
         jujutsu
         jj-starship
         gh # GitHub CLI
+        forgejo-cli # For Codeberg
         delta # Git diff viewer
         difftastic # Git diff viewer
         forgejo-cli # Codeberg

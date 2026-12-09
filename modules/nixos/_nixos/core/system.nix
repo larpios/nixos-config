@@ -117,6 +117,18 @@
     # Cursor theme is provided by modules/home/theming/niko-cursors.nix.
   };
 
+  # Enable RealtimeKit for low-latency audio scheduling
+  security.rtkit.enable = true;
+
+  # Enable PipeWire with ALSA, PulseAudio, and JACK support
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    jack.enable = true;
+  };
+
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";
@@ -233,6 +245,11 @@
       appimage-run
       anki
       zed-editor
+      proton-vpn
+      obs-studio
+      vlc
+      pipewire.jack # Provides the pw-jack wrapper if needed
+      qpwgraph # GUI patchbay for routing PipeWire/JACK audio
     ]
     ++ [
       inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default
