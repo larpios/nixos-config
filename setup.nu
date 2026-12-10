@@ -89,10 +89,13 @@ def "main system" [
         let flake_target = if ($hostname | is-empty) { "nix-on-droid/" } else { $"nix-on-droid/#($hostname)" }
         nix-on-droid switch --flake $flake_target
     } else {
+        if $update {
+            tack update
+        }
+
         let h_flag = if ($hostname | is-empty) { [] } else { ["-H" $hostname] }
         let flags = [] 
         | append (if $ask { ["--ask"] } else { [] }) 
-        | append (if $update { ["--update"] } else { [] })
         | append (if $verbose { ["--verbose"] } else { [] })
         | append (if $impure { ["--impure"] } else { [] })
 
@@ -112,10 +115,12 @@ def "main home" [
 ] {
     setup-nix-config
     let info = if $system != null { $SYSTEMS | get $system } else { get-os-info }
+    if $update {
+        tack update
+    }
 
     let flags = []
     | append (if $ask { ["--ask"] } else { [] })
-    | append (if $update { ["--update"] } else { [] })
     | append (if $verbose { ["--verbose"] } else { [] })
     | append (if $impure { ["--impure"] } else { [] })
 

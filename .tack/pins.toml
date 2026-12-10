@@ -6,12 +6,13 @@
 # shorturl schemes
 # scheme rest expands rest into {path}
 [shorturls]
-# gh = "github:{path}"
+gh = "github:{path}"
+cb = "git+https://codeberg.org/{path}"
 
 # all_follow maps input names to the top-level pin they follow
 # opt out per-input with exclude_follow
 [all_follow]
-nixpkgs     = "nixpkgs"
+nixpkgs     = ["nixpkgs", "nixpkgs-23-11", "nixpkgs-regression"]
 flake-parts = "flake-parts"
 
 # inputs.<name> fields
@@ -29,7 +30,8 @@ recomposable = true
 [inputs]
 
 [inputs.awww]
-url = "git+https://codeberg.org/LGFae/awww"
+url = "cb:LGFae/awww"
+group = "desktop"
 
 [inputs.catppuccin]
 url = "github:catppuccin/nix"
@@ -37,23 +39,14 @@ url = "github:catppuccin/nix"
 [inputs.darwin]
 url = "github:lnl7/nix-darwin"
 
-[inputs.darwin.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.determinate]
 url = "github:DeterminateSystems/determinate"
 
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"
 
-[inputs.flake-parts.follows]
-nixpkgs-lib = "nixpkgs"
-
 [inputs.home-manager]
 url = "github:nix-community/home-manager"
-
-[inputs.home-manager.follows]
-nixpkgs = "nixpkgs"
 
 [inputs.import-tree]
 url = "github:vic/import-tree"
@@ -67,26 +60,16 @@ url = "github:nix-community/neovim-nightly-overlay"
 [inputs.nix-index-database]
 url = "github:nix-community/nix-index-database"
 
-[inputs.nix-index-database.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.nixpkgs]
 url = "github:nixos/nixpkgs/nixos-unstable"
 
 [inputs.noctalia]
 url = "github:noctalia-dev/noctalia"
-
-[inputs.noctalia.follows]
-nixpkgs = "nixpkgs"
+group = "desktop"
 
 [inputs.nur]
 url = "github:nix-community/NUR"
 
-[inputs.nur.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.quickshell]
 url = "git+https://git.outfoxxed.me/outfoxxed/quickshell"
-
-[inputs.quickshell.follows]
-nixpkgs = "nixpkgs"
+group = "desktop"
