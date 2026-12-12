@@ -28,14 +28,15 @@
     taps = ["BarutSRB/tap"];
     casks = [
       "battery"
-      "discord"
-      "floorp"
+      "vesktop"
+      "firefox"
       "font-jetbrains-mono-nerd-font"
       "steam"
       "telegram-desktop"
       "thunderbird"
       "wezterm@nightly"
       "raycast"
+      "omniwm"
     ];
     global = {
       brewfile = true; # Generates a Brewfile to `$HOMEBREW_BUNDLE_FILE`

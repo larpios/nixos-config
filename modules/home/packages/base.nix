@@ -113,10 +113,6 @@
 
         grim # Screenshot tool, used together with slurp
         slurp # Get a region of the screen
-      ]
-      ++ lib.optionals isDarwin [
-        aerospace # Tiling window manager
-        sketchybar # Status bar
       ];
   };
 }

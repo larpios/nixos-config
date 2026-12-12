@@ -21,9 +21,6 @@
 
     system.defaults.NSGlobalDomain._HIHideMenuBar = true;
 
-    services.aerospace = {
-      enable = true;
-    };
     launchd.user.agents.aerospace.serviceConfig = {
       # This prevents Nix from passing its own config path,
       # allowing AeroSpace to fall back to its default (~/.config/aerospace/aerospace.toml)
@@ -33,17 +30,6 @@
       EnvironmentVariables = {
         PATH = "/opt/homebrew/bin:/run/current-system/sw/bin:/usr/bin:/bin:/usr/sbin:/sbin";
       };
-    };
-
-    services.jankyborders = {
-      enable = true;
-      active_color = "0xFFDC8A78";
-      inactive_color = "0xFF7287FD";
-      width = 7.0;
-      blur_radius = 2.0;
-    };
-    services.sketchybar = {
-      enable = true;
     };
     services.tailscale.enable = true;
   };
