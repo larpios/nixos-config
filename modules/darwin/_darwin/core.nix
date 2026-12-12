@@ -29,7 +29,7 @@
     casks = [
       "battery"
       "vesktop"
-      "firefox"
+      "librewolf"
       "font-jetbrains-mono-nerd-font"
       "steam"
       "telegram-desktop"
